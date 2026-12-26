@@ -8,14 +8,14 @@
  "map": "https://www.google.com/maps/search/?api=1&query=28.457942,77.528149",
  "slides": [
   {
-   "img": "gallery/19",
+   "img": "img/hero-stage",
    "title": "Welcome to Eventech",
    "text": "Innovative Concepts, Creative Design, Flawless Execution",
    "quote": "Your one stop for special events.",
    "amb": "theme-parties"
   },
   {
-   "img": "img/tour-management",
+   "img": "img/hero-world",
    "title": "Live your dream",
    "text": "Counseling, Preparation for Exams, Assistance in Documents, Admission Process, Education Loan, Travel and Visa Assistance",
    "quote": "Your one stop for overseas education needs.",

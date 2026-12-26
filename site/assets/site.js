@@ -4,9 +4,14 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Header */
 const top_ = $('#top'), menu = $('#menu'), nav = $('#nav');
-const onScroll = () => top_.classList.toggle('small', scrollY > 60);
+let last = 0;
+const onScroll = () => {
+  const y = scrollY, down = y > last && y > 500 && !nav.classList.contains('open') && !top_.contains(document.activeElement);
+  if (Math.abs(y - last) > 6 || y < 60) { document.documentElement.classList.toggle('nav-away', down); last = y; }
+  top_.classList.toggle('small', y > 60);
+};
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const setMenu = open => { menu.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); };
+const setMenu = open => { menu.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); document.documentElement.classList.toggle('menu-open', open); };
 menu.onclick = () => setMenu(!nav.classList.contains('open'));
 nav.addEventListener('click', ev => ev.target.closest('a') && setMenu(false));
 document.addEventListener('click', ev => top_.contains(ev.target) || setMenu(false));
@@ -14,7 +19,66 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && nav.clas
 
 /* Reveal on scroll */
 const seen = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-$$('.rise').forEach(el => seen.observe(el));
+/* Page transitions keep the navbar in place */
+const moving = ev => { if (!ev.viewTransition) return; const c = document.documentElement.classList; c.add('moving'); ev.viewTransition.finished.catch(() => {}).finally(() => c.remove('moving')); };
+addEventListener('pageswap', moving); addEventListener('pagereveal', moving);
+
+/* Large headings rise word by word */
+if (!calm) $$('h2.rise, .head h1, .reach h1').forEach(h => {
+  h.innerHTML = h.textContent.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  h.classList.remove('rise'); h.classList.add('split');
+});
+$$('.rise, .split, .veil').forEach(el => seen.observe(el));
+
+/* Navbar highlight slides to the link under the pointer */
+const pill = $('.pill'), tops = $$('#nav .l');
+const mark = a => { if (!a || !a.offsetWidth) { pill.style.opacity = 0; return; } const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect(); pill.style.cssText = `opacity:1;width:${r.width}px;transform:translateX(${r.left - n.left}px)`; };
+const rest = () => mark(tops.find(a => a.hasAttribute('aria-current')));
+tops.forEach(a => { a.addEventListener('pointerenter', () => mark(a)); a.addEventListener('focus', () => mark(a)); });
+nav.addEventListener('pointerleave', rest); nav.addEventListener('focusout', rest); addEventListener('resize', rest);
+document.fonts.ready.then(rest);
+
+/* Services panel in the navbar */
+const pics = $$('.mega-pic img'), has = $('.has');
+$$('.mega-list a').forEach((a, i) => { const f = () => pics.forEach((p, n) => p.classList.toggle('on', n === i)); a.addEventListener('pointerenter', f); a.addEventListener('focus', f); a.addEventListener('click', () => { has.classList.add('shut'); a.blur(); }); });
+has.addEventListener('pointerleave', () => has.classList.remove('shut'));
+has.addEventListener('keydown', ev => { if (ev.key === 'Escape') { has.classList.add('shut'); $('.l', has).focus(); } });
+has.addEventListener('focusout', ev => has.contains(ev.relatedTarget) || has.classList.remove('shut'));
+
+/* Background photos move slower than the page */
+const bgs = $$('.bg img');
+if (!calm) {
+  let due = false;
+  const move = () => { due = false; bgs.forEach(b => { const r = b.parentElement.getBoundingClientRect(); if (r.height && r.bottom > -50 && r.top < innerHeight + 50) b.style.transform = `translateY(${((r.top + r.height / 2 - innerHeight / 2) * -.12).toFixed(1)}px)`; }); };
+  const ask = () => { if (!due) { due = true; requestAnimationFrame(move); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); move();
+}
+
+/* Core values: each one brings up its own photo */
+$$('.core').forEach(c => {
+  const rows = $$('.values article', c), swaps = $$('.swap', c);
+  const pick = n => { rows.forEach((r, i) => r.classList.toggle('on', i === n)); swaps.forEach((s, i) => s.classList.toggle('on', i === n)); };
+  rows.forEach((r, i) => r.addEventListener('pointerenter', ev => ev.pointerType === 'mouse' && pick(i)));
+  if (matchMedia('(hover:none)').matches) { const mid = new IntersectionObserver(l => l.forEach(x => x.isIntersecting && pick(rows.indexOf(x.target))), { rootMargin: '-45% 0px -45% 0px' }); rows.forEach(r => mid.observe(r)); }
+});
+
+/* Pointer effects, for a mouse only */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {
+  const cur = document.createElement('div'); cur.id = 'cur'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
+  document.addEventListener('pointermove', ev => {
+    cur.style.translate = `${ev.clientX}px ${ev.clientY}px`;
+    const t = ev.target.closest?.('.shot, .card'), box = $('#box');
+    cur.classList.toggle('on', !!t && !(box && box.open)); if (t) cur.textContent = t.matches('.card') ? 'Explore' : 'View';
+  }, { passive: true });
+  addEventListener('scroll', () => cur.classList.remove('on'), { passive: true });
+  $$('.card').forEach(c => {
+    c.addEventListener('pointermove', ev => { const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; c.style.cssText = `--rx:${((.5 - y) * 7).toFixed(2)}deg;--ry:${((x - .5) * 9).toFixed(2)}deg;--x:${x * 100}%;--y:${y * 100}%`; });
+    c.addEventListener('pointerleave', () => { c.style.cssText = ''; });
+  });
+  $$('.btn').forEach(b => {
+    b.addEventListener('pointermove', ev => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', ev.clientX - r.left + 'px'); b.style.setProperty('--y', ev.clientY - r.top + 'px'); });
+  });
+}
 
 /* Hero slides */
 const hero = $('.hero');
@@ -73,7 +137,9 @@ const filters = $('#filters');
 if (filters) filters.onclick = ev => {
   const b = ev.target.closest('button'); if (!b) return;
   const apply = () => { $$('button', filters).forEach(x => x.setAttribute('aria-pressed', x === b)); $$('#photos .shot').forEach(s => s.hidden = b.dataset.f && s.dataset.cat !== b.dataset.f); };
-  document.startViewTransition && !calm ? document.startViewTransition(apply) : apply();
+  if (!document.startViewTransition || calm) return apply();
+  const r = document.documentElement; r.classList.add('filtering');
+  document.startViewTransition(apply).finished.finally(() => r.classList.remove('filtering'));
 };
 
 /* Photo viewer */
