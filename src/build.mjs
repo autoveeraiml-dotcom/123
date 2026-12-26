@@ -35,10 +35,10 @@ function page({ path, title, desc, body, light }) {
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
- <div class="bar glass">
+ <div class="bar">
   <a class="logo" href="${up}"><img src="${up}assets/img/logo-light.png" width="457" height="200" alt="Eventech"></a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><span class="vh">Menu</span><i></i><i></i></button>
-  <nav id="nav" aria-label="Main">
+  <nav id="nav" aria-label="Main" data-lenis-prevent>
    <span class="pill" aria-hidden="true"></span>${nav.map(([h, t]) => { const a = `<a class="l" href="${up}${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`; return h === 'what-we-do/' ? `<div class="has">${a}${mega(up)}</div>` : a; }).join('')}
    <a class="btn" href="${up}contact/"${path === 'contact/' ? ' aria-current="page"' : ''}>Contact us ${arrow}</a>
   </nav>
@@ -55,6 +55,7 @@ ${body(up)}
   <p class="copy">© ${new Date().getFullYear()} Eventech. All Rights Reserved.</p>
  </div>
 </footer>
+<script src="${up}assets/lenis.min.js" defer></script>
 <script src="${up}assets/site.js" defer></script>
 </body>
 </html>
@@ -77,14 +78,12 @@ const strip = (up, ns) => `<div class="strip">${ns.map(n => shot(up, gallery.fin
 page({
   path: '', title: 'Eventech – Your one stop for special events', desc: 'Founded in 2007, Eventech is a full service event organization for corporate events, social events, exhibitions, conferences, activations and overseas education.',
   body: up => `<section class="hero" aria-label="Highlights">
- ${S.slides.map((s, i) => `<div class="glow${i ? '' : ' on'}" style="background-image:url(${up}assets/ambient/${s.amb}.webp)"></div>`).join('')}
- <div class="panels">${S.slides.map((s, i) => `<article class="slide${i ? '' : ' on'}" id="slide-${i}">
+ ${S.slides.map((s, i) => `<article class="slide${i ? '' : ' on'}" id="slide-${i}">
   <img src="${up}assets/${s.img}.webp" alt=""${i ? '' : ' fetchpriority="high"'}>
-  <button class="tag" data-slide="${i}" aria-controls="slide-${i}"><span>${s.title}</span></button>
-  <div class="say" tabindex="-1"><${i ? 'h2' : 'h1'}>${s.title}</${i ? 'h2' : 'h1'}><p>${s.text}</p><p class="quote">“${s.quote}”</p>
-  <p class="acts"><a class="btn" href="${up}${i === 1 ? 'what-we-do/#overseas-education' : 'contact/'}">${i === 1 ? 'Overseas Education' : 'Contact us'} ${arrow}</a><a class="btn ghost" href="${up}${i === 1 ? 'contact/' : 'what-we-do/'}">${i === 1 ? 'Contact us' : 'What We Do'}</a></p></div><i class="time"></i>
- </article>`).join('')}</div>
- <button class="pause glass" id="pause" aria-pressed="false" aria-label="Pause slides"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p1" d="M7 5v10M13 5v10"/><path class="p2" d="M7 4l9 6-9 6z"/></svg></button>
+  <div class="wrap"><div class="say"><${i ? 'h2' : 'h1'} class="type">${s.title}</${i ? 'h2' : 'h1'}><p>${s.text}</p><p class="quote">“${s.quote}”</p>
+  <p class="acts"><a class="btn" href="${up}${i === 1 ? 'what-we-do/#overseas-education' : 'contact/'}">${i === 1 ? 'Overseas Education' : 'Contact us'} ${arrow}</a><a class="btn ghost" href="${up}${i === 1 ? 'contact/' : 'what-we-do/'}">${i === 1 ? 'Contact us' : 'What We Do'}</a></p></div></div>
+ </article>`).join('')}
+ <div class="wrap marks">${S.slides.map((s, i) => `<button data-slide="${i}" aria-controls="slide-${i}"${i ? '' : ' aria-current="true"'}><i></i><span>${s.title}</span></button>`).join('')}</div>
 </section>
 
 <section class="intro">${bg(up, 'lights')}<div class="wrap">

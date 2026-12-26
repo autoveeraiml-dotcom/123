@@ -19,4 +19,6 @@ Preview at http://localhost:8000:
 python3 -m http.server 8000 --directory site
 ```
 
+Smooth scrolling uses Lenis (MIT licence), kept in `site/assets/lenis.min.js`.
+
 The contact form opens the visitor's email app, because the site has no server code. Fonts: Bodoni Moda and Instrument Sans, SIL Open Font License.

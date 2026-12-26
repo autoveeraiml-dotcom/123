@@ -2,6 +2,12 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+/* Gliding scroll for mouse and trackpad; touch screens keep their own */
+let glide = null;
+if (!calm && window.Lenis) {
+  glide = window.glide = new Lenis({ autoRaf: true, lerp: .085, wheelMultiplier: .95, anchors: !$('.page') });
+}
+
 /* Header */
 const top_ = $('#top'), menu = $('#menu'), nav = $('#nav');
 let last = 0;
@@ -65,8 +71,10 @@ $$('.core').forEach(c => {
 /* Pointer effects, for a mouse only */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {
   const cur = document.createElement('div'); cur.id = 'cur'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
+  let tx = 0, ty = 0, cx = 0, cy = 0, run = false;
+  const ease = () => { cx += (tx - cx) * .16; cy += (ty - cy) * .16; cur.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`; run = Math.abs(tx - cx) + Math.abs(ty - cy) > .3; if (run) requestAnimationFrame(ease); };
   document.addEventListener('pointermove', ev => {
-    cur.style.translate = `${ev.clientX}px ${ev.clientY}px`;
+    tx = ev.clientX; ty = ev.clientY; if (!cur.classList.contains('on')) { cx = tx; cy = ty; } if (!run) { run = true; requestAnimationFrame(ease); }
     const t = ev.target.closest?.('.shot, .card'), box = $('#box');
     cur.classList.toggle('on', !!t && !(box && box.open)); if (t) cur.textContent = t.matches('.card') ? 'Explore' : 'View';
   }, { passive: true });
@@ -80,21 +88,40 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {
   });
 }
 
-/* Hero slides */
+/* Hero: full-screen slides that change by themselves, with typed headlines */
 const hero = $('.hero');
 if (hero) {
-  const slides = $$('.slide', hero), glows = $$('.glow', hero), tabs = $$('[data-slide]', hero), pause = $('#pause');
-  let at = 0, timer, playing = !calm;
-  const run = () => { clearTimeout(timer); hero.classList.toggle('play', playing); if (playing) timer = setTimeout(() => go(at + 1), 7000); };
-  const go = n => { at = (n + slides.length) % slides.length; slides.forEach((s, i) => s.classList.toggle('on', i === at)); glows.forEach((s, i) => s.classList.toggle('on', i === at)); const held = document.activeElement === pause; slides[at].append(pause); if (held) pause.focus({ preventScroll: true }); run(); };
-  const set = on => { playing = on; pause.setAttribute('aria-pressed', !on); pause.setAttribute('aria-label', on ? 'Pause slides' : 'Play slides'); run(); };
-  tabs.forEach((t, i) => t.onclick = ev => { go(i); if (!ev.detail) $('.say', slides[i]).focus({ preventScroll: true }); });
-  pause.onclick = () => set(!playing);
-  document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : run());
+  const slides = $$('.slide', hero), marks = $$('[data-slide]', hero);
+  let at = 0, next, key;
+  const titles = slides.map(s => {
+    const h = $('.type', s), text = h.textContent;
+    if (calm) return [];
+    h.setAttribute('aria-label', text);
+    h.innerHTML = text.split(' ').map(w => `<span class="word" aria-hidden="true">${[...w].map(c => `<b${c === 'W' ? ' class="wide"' : ''}>${c}</b>`).join('')}</span>`).join(' ');
+    return $$('b', h);
+  });
+  const type = cs => {
+    clearTimeout(key); cs.forEach(c => c.classList.remove('typed', 'caret'));
+    let n = 0;
+    const step = () => {
+      cs[n - 1]?.classList.remove('caret'); cs[n].classList.add('typed', 'caret'); n++;
+      if (n < cs.length) key = setTimeout(step, 62 + Math.random() * 55);
+    };
+    if (cs.length) key = setTimeout(step, 550);
+  };
+  const wait = () => { clearTimeout(next); if (!calm && !document.hidden) next = setTimeout(() => go(at + 1), 7500); };
+  const show = () => {
+    slides.forEach((s, i) => { s.classList.toggle('on', i === at); s.inert = i !== at; });
+    marks.forEach((m, i) => { m.toggleAttribute('aria-current', i === at); if (i === at) m.setAttribute('aria-current', 'true'); });
+    type(titles[at]); wait();
+  };
+  const go = n => { at = (n + slides.length) % slides.length; show(); };
+  marks.forEach((m, i) => m.onclick = () => go(i));
+  document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(next) : wait());
   let x0 = null;
   hero.addEventListener('touchstart', ev => x0 = ev.touches[0].clientX, { passive: true });
   hero.addEventListener('touchend', ev => { const d = ev.changedTouches[0].clientX - x0; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); });
-  slides[0].append(pause); set(playing);
+  show();
 }
 
 /* Intro: words light up as they scroll into place */
@@ -147,10 +174,12 @@ const box = $('#box');
 if (box) {
   let set = [], at = 0;
   const show = n => { at = (n + set.length) % set.length; const i = $('img', set[at]); $('img', box).src = set[at].dataset.full; $('img', box).alt = i.alt; $('p', box).textContent = `${i.alt} (${at + 1} of ${set.length})`; };
-  document.addEventListener('click', ev => { const s = ev.target.closest('.shot'); if (s) { set = $$('.shot').filter(x => !x.hidden); show(set.indexOf(s)); box.showModal(); } });
+  document.addEventListener('click', ev => { const s = ev.target.closest('.shot'); if (s) { set = $$('.shot').filter(x => !x.hidden); show(set.indexOf(s)); box.showModal(); glide?.stop(); } });
   box.addEventListener('click', ev => { const g = ev.target.closest('[data-go]'); if (g) show(at + +g.dataset.go); else if (!ev.target.closest('img')) box.close(); });
   box.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') show(at + 1); if (ev.key === 'ArrowLeft') show(at - 1); });
 }
+
+$('#box')?.addEventListener('close', () => glide?.start());
 
 /* Contact form: opens the visitor's email app, as the site has no server */
 const form = $('#form');
