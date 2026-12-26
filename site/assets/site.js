@@ -88,7 +88,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {
   });
 }
 
-/* Hero: full-screen slides that change by themselves, with typed headlines */
+/* Hero: full-screen panels. Click one to open it, or they take turns; headlines type out */
 const hero = $('.hero');
 if (hero) {
   const slides = $$('.slide', hero), marks = $$('[data-slide]', hero);
@@ -111,12 +111,12 @@ if (hero) {
   };
   const wait = () => { clearTimeout(next); if (!calm && !document.hidden) next = setTimeout(() => go(at + 1), 7500); };
   const show = () => {
-    slides.forEach((s, i) => { s.classList.toggle('on', i === at); s.inert = i !== at; });
+    slides.forEach((s, i) => { s.classList.toggle('on', i === at); $('.wrap', s).inert = i !== at; });
     marks.forEach((m, i) => { m.toggleAttribute('aria-current', i === at); if (i === at) m.setAttribute('aria-current', 'true'); });
     type(titles[at]); wait();
   };
   const go = n => { at = (n + slides.length) % slides.length; show(); };
-  marks.forEach((m, i) => m.onclick = () => go(i));
+  marks.forEach((m, i) => m.onclick = ev => { go(i); if (!ev.detail) $('.say', slides[i]).focus({ preventScroll: true }); });
   document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(next) : wait());
   let x0 = null;
   hero.addEventListener('touchstart', ev => x0 = ev.touches[0].clientX, { passive: true });

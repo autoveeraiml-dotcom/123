@@ -10,7 +10,7 @@ const arrow = '<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d
 const nav = [['', 'Home'], ['about-us/', 'About Us'], ['what-we-do/', 'What We Do'], ['clients/', 'Clients'], ['gallery/', 'Gallery'], ['what-we-do/#overseas-education', 'Overseas Education']];
 
 const mega = up => `<div class="mega"><div class="mega-in"><div class="mega-list">${services.map((s, i) => `<a href="${up}what-we-do/#${s.id}" data-i="${i}">${s.title}${arrow}</a>`).join('')}</div><div class="mega-pic">${services.map((s, i) => `<img src="${up}assets/cards/${s.id}.webp" alt="" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}</div></div></div>`;
-const bg = (up, n) => `<div class="bg" aria-hidden="true"><img src="${up}assets/bg/${n}.webp" alt="" loading="lazy"></div>`;
+const bg = (up, n) => `<div class="bg" aria-hidden="true"><img src="${up}assets/bg/${n}.webp" srcset="${up}assets/bg/${n}.webp 1280w, ${up}assets/bg/${n}-xl.webp 2560w" sizes="100vw" alt="" loading="lazy"></div>`;
 
 function page({ path, title, desc, body, light }) {
   const up = path ? '../' : './';
@@ -69,7 +69,7 @@ const coreBg = up => S.values.map(([t], i) => bg(up, t.toLowerCase()).replace('"
 const values = () => `<div class="values">${S.values.map(([t, x]) => `<article class="rise"><h3>${t}</h3><p>${e(x)}</p></article>`).join('')}</div>`;
 const shot = (up, g, eager) => `<button class="shot" data-cat="${g.cat}" data-full="${up}assets/gallery/${g.n}.webp"><img src="${up}assets/gallery/${g.n}-s.webp" width="${g.w}" height="${g.h}" alt="${e(g.alt)}"${eager ? '' : ' loading="lazy"'}><span>${services.find(s => s.id === g.cat).title}</span></button>`;
 const lightbox = `<dialog id="box" aria-label="Photo viewer"><img alt=""><p></p><button data-go="-1" aria-label="Previous photo">${arrow}</button><button data-go="1" aria-label="Next photo">${arrow}</button><button data-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></dialog>`;
-const cta = up => `<section class="cta" style="--pic:url(img/hero-gala.webp)">
+const cta = up => `<section class="cta" style="--pic:url(img/hero-gala-xl.webp)">
  <div class="wrap"><div class="glass rise"><h2>Have any questions?</h2><p>If you got any questions, Please do not hesitate to send us a message. We reply within 24 hours!</p><p class="acts"><a class="btn" href="${up}contact/">Write a message ${arrow}</a><a class="btn ghost" href="${tel(S.phones[0])}">Call ${S.phones[0]}</a></p></div></div></section>`;
 const head = (up, title, lead, amb, img, alt) => `<section class="head">${bg(up, amb)}<div class="wrap"><div><h1>${title}</h1>${lead ? `<p>${lead}</p>` : ''}</div><figure class="veil"><img src="${up}assets/${img}" alt="${e(alt)}"></figure></div></section>`;
 
@@ -79,11 +79,11 @@ page({
   path: '', title: 'Eventech – Your one stop for special events', desc: 'Founded in 2007, Eventech is a full service event organization for corporate events, social events, exhibitions, conferences, activations and overseas education.',
   body: up => `<section class="hero" aria-label="Highlights">
  ${S.slides.map((s, i) => `<article class="slide${i ? '' : ' on'}" id="slide-${i}">
-  <img src="${up}assets/${s.img}.webp" alt=""${i ? '' : ' fetchpriority="high"'}>
-  <div class="wrap"><div class="say"><${i ? 'h2' : 'h1'} class="type">${s.title}</${i ? 'h2' : 'h1'}><p>${s.text}</p><p class="quote">“${s.quote}”</p>
-  <p class="acts"><a class="btn" href="${up}${i === 1 ? 'what-we-do/#overseas-education' : 'contact/'}">${i === 1 ? 'Overseas Education' : 'Contact us'} ${arrow}</a><a class="btn ghost" href="${up}${i === 1 ? 'contact/' : 'what-we-do/'}">${i === 1 ? 'Contact us' : 'What We Do'}</a></p></div></div>
+  <img src="${up}assets/${s.img}.webp" srcset="${up}assets/${s.img}.webp 1600w, ${up}assets/${s.img}-xl.webp 2880w" sizes="(max-width:820px) 60vh, 90vw" alt=""${i ? '' : ' fetchpriority="high"'}>
+  <button class="tag" data-slide="${i}" aria-controls="slide-${i}"${i ? '' : ' aria-current="true"'}><span>${s.title}</span></button>
+  <div class="wrap"><div class="say" tabindex="-1"><${i ? 'h2' : 'h1'} class="type">${s.title}</${i ? 'h2' : 'h1'}><p>${s.text}</p><p class="quote">“${s.quote}”</p>
+  <p class="acts"><a class="btn" href="${up}${i === 1 ? 'what-we-do/#overseas-education' : 'contact/'}">${i === 1 ? 'Overseas Education' : 'Contact us'} ${arrow}</a><a class="btn ghost" href="${up}${i === 1 ? 'contact/' : 'what-we-do/'}">${i === 1 ? 'Contact us' : 'What We Do'}</a></p></div></div><i class="time"></i>
  </article>`).join('')}
- <div class="wrap marks">${S.slides.map((s, i) => `<button data-slide="${i}" aria-controls="slide-${i}"${i ? '' : ' aria-current="true"'}><i></i><span>${s.title}</span></button>`).join('')}</div>
 </section>
 
 <section class="intro">${bg(up, 'lights')}<div class="wrap">
