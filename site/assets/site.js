@@ -16,42 +16,49 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && nav.clas
 const seen = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
 $$('.rise').forEach(el => seen.observe(el));
 
-/* Light that follows the pointer across glass panes */
-$$('.pane').forEach(p => p.addEventListener('pointermove', ev => { const r = p.getBoundingClientRect(); p.style.setProperty('--x', ev.clientX - r.left + 'px'); p.style.setProperty('--y', ev.clientY - r.top + 'px'); }));
-
 /* Hero slides */
 const hero = $('.hero');
 if (hero) {
-  const slides = $$('.slide', hero), tabs = $$('[data-slide]', hero), pause = $('#pause');
+  const slides = $$('.slide', hero), glows = $$('.glow', hero), tabs = $$('[data-slide]', hero), pause = $('#pause');
   let at = 0, timer, playing = !calm;
   const run = () => { clearTimeout(timer); hero.classList.toggle('play', playing); if (playing) timer = setTimeout(() => go(at + 1), 7000); };
-  const go = n => { at = (n + slides.length) % slides.length; slides.forEach((s, i) => s.classList.toggle('on', i === at)); tabs.forEach((t, i) => i === at ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')); run(); };
+  const go = n => { at = (n + slides.length) % slides.length; slides.forEach((s, i) => s.classList.toggle('on', i === at)); glows.forEach((s, i) => s.classList.toggle('on', i === at)); const held = document.activeElement === pause; slides[at].append(pause); if (held) pause.focus({ preventScroll: true }); run(); };
   const set = on => { playing = on; pause.setAttribute('aria-pressed', !on); pause.setAttribute('aria-label', on ? 'Pause slides' : 'Play slides'); run(); };
-  tabs.forEach((t, i) => t.onclick = () => go(i));
+  tabs.forEach((t, i) => t.onclick = ev => { go(i); if (!ev.detail) $('.say', slides[i]).focus({ preventScroll: true }); });
   pause.onclick = () => set(!playing);
   document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : run());
   let x0 = null;
   hero.addEventListener('touchstart', ev => x0 = ev.touches[0].clientX, { passive: true });
   hero.addEventListener('touchend', ev => { const d = ev.changedTouches[0].clientX - x0; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); });
-  set(playing);
+  slides[0].append(pause); set(playing);
 }
 
-/* Services stage */
-const stage = $('#stage');
-if (stage) {
-  const tabs = $$('[role=tab]', stage), views = $$('.view', stage), ambs = $$('.amb', stage);
-  const pick = (n, focus) => {
-    n = (n + tabs.length) % tabs.length;
-    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; });
-    views.forEach((v, i) => v.classList.toggle('on', i === n)); ambs.forEach((a, i) => a.classList.toggle('on', i === n));
-    if (focus) tabs[n].focus();
-    const l = tabs[n].parentElement; if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: tabs[n].offsetLeft - 40, behavior: calm ? 'auto' : 'smooth' });
+/* Intro: words light up as they scroll into place */
+const words = $('#words');
+if (words && !calm) {
+  words.innerHTML = words.innerHTML.split(' ').map(w => `<span>${w}</span>`).join(' ');
+  const ws = [...words.children];
+  const light = () => { const r = words.getBoundingClientRect(), f = (innerHeight * .92 - r.top) / (innerHeight * .5); ws.forEach((w, i) => w.classList.toggle('lit', i / ws.length < f)); };
+  addEventListener('scroll', light, { passive: true }); light();
+}
+
+/* Services rail: arrows, and the glow behind follows the first card in view */
+const rail = $('#rail');
+if (rail) {
+  const track = $('.track', rail), cards = $$('.card', rail), glows = $$('.glow', rail), [prev, next] = $$('[data-step]', rail);
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth, f = max > 0 ? track.scrollLeft / max : 0, n = Math.round(f * (cards.length - 1));
+    glows.forEach((g, i) => g.classList.toggle('on', i === n)); prev.disabled = f < .01; next.disabled = f > .99;
   };
-  tabs.forEach((t, i) => {
-    t.onclick = () => pick(i);
-    t.addEventListener('pointerenter', ev => ev.pointerType === 'mouse' && pick(i));
-    t.addEventListener('keydown', ev => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); pick(i + d, true); } });
-  });
+  $$('[data-step]', rail).forEach(b => b.onclick = () => track.scrollBy({ left: b.dataset.step * (cards[1].offsetLeft - cards[0].offsetLeft) * Math.max(1, Math.floor(innerWidth / 640)), behavior: calm ? 'auto' : 'smooth' }));
+  track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+}
+
+/* Gallery strips drift sideways with the scroll */
+const strips = $$('.strip');
+if (strips.length && !calm) {
+  const drift = () => strips.forEach((s, i) => { const r = s.getBoundingClientRect(), span = s.scrollWidth - innerWidth; if (r.bottom < -100 || r.top > innerHeight + 100 || span < 0) return; const f = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); s.style.transform = `translateX(${-span * (i % 2 ? 1 - f : f) * .6}px)`; });
+  addEventListener('scroll', drift, { passive: true }); drift();
 }
 
 /* Service page: mark the section in view */

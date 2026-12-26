@@ -19,4 +19,4 @@ Preview at http://localhost:8000:
 python3 -m http.server 8000 --directory site
 ```
 
-The contact form opens the visitor's email app, because the site has no server code. Font: Archivo, SIL Open Font License.
+The contact form opens the visitor's email app, because the site has no server code. Fonts: Bodoni Moda and Instrument Sans, SIL Open Font License.

@@ -1,26 +1,171 @@
 {
  "email": "info@eventech.in",
- "phones": ["+91-9910703434", "+91-8178805563"],
+ "phones": [
+  "+91-9910703434",
+  "+91-8178805563"
+ ],
  "address": "Office No.108, MSX MALL, Swarn Nagri, Greater Noida, Uttar Pradesh-201308",
  "map": "https://www.google.com/maps/search/?api=1&query=28.457942,77.528149",
  "slides": [
-  {"img": "hero-gala", "title": "Welcome to Eventech", "text": "Innovative Concepts, Creative Design, Flawless Execution", "quote": "Your one stop for special events."},
-  {"img": "hero-overseas", "title": "Live your dream", "text": "Counseling, Preparation for Exams, Assistance in Documents, Admission Process, Education Loan, Travel and Visa Assistance", "quote": "Your one stop for overseas education needs."},
-  {"img": "hero-speaker", "title": "Simply awesome", "text": "A stylish event begins long before the guests arrive. It begins with masterful planning.", "quote": "Extraordinary Events don’t just happen, they are planned"}
+  {
+   "img": "gallery/19",
+   "title": "Welcome to Eventech",
+   "text": "Innovative Concepts, Creative Design, Flawless Execution",
+   "quote": "Your one stop for special events.",
+   "amb": "theme-parties"
+  },
+  {
+   "img": "img/tour-management",
+   "title": "Live your dream",
+   "text": "Counseling, Preparation for Exams, Assistance in Documents, Admission Process, Education Loan, Travel and Visa Assistance",
+   "quote": "Your one stop for overseas education needs.",
+   "amb": "hero-overseas"
+  },
+  {
+   "img": "img/hero-gala",
+   "title": "Simply awesome",
+   "text": "A stylish event begins long before the guests arrive. It begins with masterful planning.",
+   "quote": "Extraordinary Events don’t just happen, they are planned",
+   "amb": "hero-gala"
+  }
  ],
- "steps": ["Counseling", "Preparation for Exams", "Assistance in Documents", "Admission Process", "Education Loan", "Travel and Visa Assistance"],
- "countries": ["USA", "UK", "Canada", "Australia", "Germany", "New Zealand", "Ireland"],
+ "steps": [
+  "Counseling",
+  "Preparation for Exams",
+  "Assistance in Documents",
+  "Admission Process",
+  "Education Loan",
+  "Travel and Visa Assistance"
+ ],
+ "countries": [
+  "USA",
+  "UK",
+  "Canada",
+  "Australia",
+  "Germany",
+  "New Zealand",
+  "Ireland"
+ ],
  "about": [
   "Founded in 2007, Eventech is a full service event organization. This one stop shop focuses on creating innovative, result oriented events & promotions that fulfill the needs of our clients. No matter what the requirements may be, our first priority lies in gaining an in-depth understanding of how your business works, what you hope to achieve and what we can do to deliver results that exceed all expectations.",
   "It is this focus that has helped us steadily grow over the years and gain a reputation for providing innovative and quality services. Eventech is backed by a strong resource network and a skilled event production team who are richly experienced in an assortment of disciplines such as Advertising, Branding, Event Management, Channel Management, Graphic Designs and Operations."
  ],
  "values": [
-  ["Ambition", "EVENTECH has certainly evolved over the years, but the single value which has characterised every development, change and reinvention we have been through is ambition. We have always had a hunger to be better than before, never accepting mediocrity and always pushing for excellence."],
-  ["Pioneering", "The pioneering spirit is one of invention and discovery, exploring new ways to do new things better and being the trailblazer for others to follow. EVENTECH has a pioneering heritage and has always tried to confront what we do and seek out better ways to do it."],
-  ["Integrity", "High integrity is characterised by transparency and openness with each other and with our customers. Integrity connects honesty with sincerity and it is these ingredients that engender trust and loyalty."],
-  ["Excellence", "To provide excellence through our passion, integrity, imagination and experience – whilst giving respect to all those we work with in a dynamic, resourceful and proactive way."]
+  [
+   "Ambition",
+   "EVENTECH has certainly evolved over the years, but the single value which has characterised every development, change and reinvention we have been through is ambition. We have always had a hunger to be better than before, never accepting mediocrity and always pushing for excellence."
+  ],
+  [
+   "Pioneering",
+   "The pioneering spirit is one of invention and discovery, exploring new ways to do new things better and being the trailblazer for others to follow. EVENTECH has a pioneering heritage and has always tried to confront what we do and seek out better ways to do it."
+  ],
+  [
+   "Integrity",
+   "High integrity is characterised by transparency and openness with each other and with our customers. Integrity connects honesty with sincerity and it is these ingredients that engender trust and loyalty."
+  ],
+  [
+   "Excellence",
+   "To provide excellence through our passion, integrity, imagination and experience – whilst giving respect to all those we work with in a dynamic, resourceful and proactive way."
+  ]
  ],
- "clients": [["castrol","Castrol"],["bank-of-america","Bank of America"],["abn-amro","ABN AMRO"],["lipton","Lipton"],["aircel","Aircel"],["airtel","Airtel"],["cartoon-network","Cartoon Network"],["cnn","CNN"],["videocon","Videocon"],["westside","Westside"],["mobil","Mobil"],["apollo-tyres","Apollo Tyres"],["the-mobilestore","The MobileStore"],["oriflame","Oriflame"],["parle-agro","Parle Agro"],["godfrey-phillips","Godfrey Phillips India"],["general-motors","General Motors"],["amd","AMD"],["amway","Amway"],["coca-cola","Coca-Cola"],["dfm-foods","DFM Foods"],["honda","Honda"],["ds-group","DS Group"],["tilda","Tilda"]],
+ "clients": [
+  [
+   "castrol",
+   "Castrol"
+  ],
+  [
+   "bank-of-america",
+   "Bank of America"
+  ],
+  [
+   "abn-amro",
+   "ABN AMRO"
+  ],
+  [
+   "lipton",
+   "Lipton"
+  ],
+  [
+   "aircel",
+   "Aircel"
+  ],
+  [
+   "airtel",
+   "Airtel"
+  ],
+  [
+   "cartoon-network",
+   "Cartoon Network"
+  ],
+  [
+   "cnn",
+   "CNN"
+  ],
+  [
+   "videocon",
+   "Videocon"
+  ],
+  [
+   "westside",
+   "Westside"
+  ],
+  [
+   "mobil",
+   "Mobil"
+  ],
+  [
+   "apollo-tyres",
+   "Apollo Tyres"
+  ],
+  [
+   "the-mobilestore",
+   "The MobileStore"
+  ],
+  [
+   "oriflame",
+   "Oriflame"
+  ],
+  [
+   "parle-agro",
+   "Parle Agro"
+  ],
+  [
+   "godfrey-phillips",
+   "Godfrey Phillips India"
+  ],
+  [
+   "general-motors",
+   "General Motors"
+  ],
+  [
+   "amd",
+   "AMD"
+  ],
+  [
+   "amway",
+   "Amway"
+  ],
+  [
+   "coca-cola",
+   "Coca-Cola"
+  ],
+  [
+   "dfm-foods",
+   "DFM Foods"
+  ],
+  [
+   "honda",
+   "Honda"
+  ],
+  [
+   "ds-group",
+   "DS Group"
+  ],
+  [
+   "tilda",
+   "Tilda"
+  ]
+ ],
  "excerpts": {
   "corporate-events": "We know how to give professionalism a touch of ease that gives a sense of satisfaction to your guests.",
   "social-events": "From venue selection to catering, from the initial conceptualizations to inspiring theme parties, we’ll make it happen.",
