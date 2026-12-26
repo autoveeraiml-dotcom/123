@@ -1,0 +1,345 @@
+[
+ {
+  "n": "01",
+  "cat": "social-events",
+  "alt": "Entrance dressed with marigold garlands and flower trees",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "02",
+  "cat": "corporate-events",
+  "alt": "Ballroom with a lit stage and round tables",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "03",
+  "cat": "activations",
+  "alt": "Red and white registration gate at the Activa Mahotsav",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "04",
+  "cat": "activations",
+  "alt": "Honda scooters on display at the Activa Mahotsav",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "05",
+  "cat": "corporate-events",
+  "alt": "Crowd gathered at an outdoor brand event",
+  "w": 720,
+  "h": 405
+ },
+ {
+  "n": "06",
+  "cat": "exhibitions",
+  "alt": "Giant Bacardi bucket installation on an open ground",
+  "w": 720,
+  "h": 405
+ },
+ {
+  "n": "07",
+  "cat": "social-events",
+  "alt": "White floral canopy with hanging blooms",
+  "w": 650,
+  "h": 650
+ },
+ {
+  "n": "08",
+  "cat": "social-events",
+  "alt": "Bright draped backdrop with a low seat and bolsters",
+  "w": 720,
+  "h": 480
+ },
+ {
+  "n": "09",
+  "cat": "social-events",
+  "alt": "Pink and orange draped lounge with hanging lanterns",
+  "w": 600,
+  "h": 399
+ },
+ {
+  "n": "10",
+  "cat": "activations",
+  "alt": "Red Buy, Sell and Exchange gate at a registration area",
+  "w": 720,
+  "h": 380
+ },
+ {
+  "n": "11",
+  "cat": "social-events",
+  "alt": "Orange draped walkway lined with flowers and lamps",
+  "w": 720,
+  "h": 478
+ },
+ {
+  "n": "12",
+  "cat": "social-events",
+  "alt": "Floral arches over a red carpeted aisle",
+  "w": 360,
+  "h": 480
+ },
+ {
+  "n": "13",
+  "cat": "theme-parties",
+  "alt": "Village themed gate with drummers and a thatched roof",
+  "w": 720,
+  "h": 467
+ },
+ {
+  "n": "14",
+  "cat": "social-events",
+  "alt": "Venue entrance lit in magenta",
+  "w": 720,
+  "h": 405
+ },
+ {
+  "n": "15",
+  "cat": "social-events",
+  "alt": "Walkway with yellow drapes and marigold strings",
+  "w": 720,
+  "h": 405
+ },
+ {
+  "n": "16",
+  "cat": "social-events",
+  "alt": "Outdoor flower arch on a lawn",
+  "w": 540,
+  "h": 720
+ },
+ {
+  "n": "17",
+  "cat": "exhibitions",
+  "alt": "Car on a round display platform inside a mall",
+  "w": 720,
+  "h": 542
+ },
+ {
+  "n": "18",
+  "cat": "exhibitions",
+  "alt": "Delta exhibition stand at a trade show",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "19",
+  "cat": "theme-parties",
+  "alt": "Outdoor stage with beam lights and a dance floor",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "20",
+  "cat": "theme-parties",
+  "alt": "Evening garden party under strings of lights",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "21",
+  "cat": "conferences",
+  "alt": "AMD partner meet stage in a hotel ballroom",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "22",
+  "cat": "tour-management",
+  "alt": "World landmarks gathered on a globe",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "23",
+  "cat": "sports-events",
+  "alt": "Basketball court set up inside a mall",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "24",
+  "cat": "sports-events",
+  "alt": "Basketball event in a mall atrium seen from above",
+  "w": 602,
+  "h": 502
+ },
+ {
+  "n": "25",
+  "cat": "sports-events",
+  "alt": "Sports activity zone with life-size player cut-outs",
+  "w": 602,
+  "h": 502
+ },
+ {
+  "n": "26",
+  "cat": "conferences",
+  "alt": "Airtel conference hall with twin screens",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "27",
+  "cat": "activations",
+  "alt": "Red Chevrolet Sail on display in a mall",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "28",
+  "cat": "conferences",
+  "alt": "Guests at the Airtel registration desk",
+  "w": 720,
+  "h": 478
+ },
+ {
+  "n": "29",
+  "cat": "conferences",
+  "alt": "Speaker on stage at the AMD Commercial Meet",
+  "w": 720,
+  "h": 477
+ },
+ {
+  "n": "30",
+  "cat": "conferences",
+  "alt": "Speaker on the Airtel conference stage",
+  "w": 720,
+  "h": 478
+ },
+ {
+  "n": "31",
+  "cat": "corporate-events",
+  "alt": "Masked dancers in silver performing on stage",
+  "w": 720,
+  "h": 477
+ },
+ {
+  "n": "32",
+  "cat": "corporate-events",
+  "alt": "Fire jugglers performing at the AMD partner meet",
+  "w": 720,
+  "h": 477
+ },
+ {
+  "n": "33",
+  "cat": "conferences",
+  "alt": "Coca-Cola team session in a conference room",
+  "w": 720,
+  "h": 477
+ },
+ {
+  "n": "34",
+  "cat": "conferences",
+  "alt": "Coca-Cola Mit Ice stage with red and white balloons",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "35",
+  "cat": "theme-parties",
+  "alt": "Night garden party with canopy lights",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "36",
+  "cat": "social-events",
+  "alt": "White draped pavilion reflected in water",
+  "w": 600,
+  "h": 450
+ },
+ {
+  "n": "37",
+  "cat": "social-events",
+  "alt": "Lit floral gazebo on a lawn at night",
+  "w": 600,
+  "h": 450
+ },
+ {
+  "n": "38",
+  "cat": "social-events",
+  "alt": "Red dining tent with round tables",
+  "w": 600,
+  "h": 450
+ },
+ {
+  "n": "39",
+  "cat": "social-events",
+  "alt": "Buffet line of brass serving dishes",
+  "w": 600,
+  "h": 450
+ },
+ {
+  "n": "40",
+  "cat": "social-events",
+  "alt": "Red and gold wedding stage",
+  "w": 675,
+  "h": 449
+ },
+ {
+  "n": "41",
+  "cat": "corporate-events",
+  "alt": "Evening gathering in front of a draped stage",
+  "w": 720,
+  "h": 379
+ },
+ {
+  "n": "42",
+  "cat": "corporate-events",
+  "alt": "Outdoor carnival with striped tents",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "43",
+  "cat": "theme-parties",
+  "alt": "Rustic themed entrance with cart wheels and a red carpet",
+  "w": 720,
+  "h": 540
+ },
+ {
+  "n": "44",
+  "cat": "exhibitions",
+  "alt": "Trigon exhibition stand",
+  "w": 720,
+  "h": 534
+ },
+ {
+  "n": "45",
+  "cat": "exhibitions",
+  "alt": "SLTL exhibition stand",
+  "w": 720,
+  "h": 534
+ },
+ {
+  "n": "46",
+  "cat": "exhibitions",
+  "alt": "Cosmos exhibition stand",
+  "w": 720,
+  "h": 534
+ },
+ {
+  "n": "47",
+  "cat": "exhibitions",
+  "alt": "Sterlite exhibition stand",
+  "w": 720,
+  "h": 405
+ },
+ {
+  "n": "48",
+  "cat": "activations",
+  "alt": "Shoppers at a product counter",
+  "w": 664,
+  "h": 499
+ },
+ {
+  "n": "49",
+  "cat": "activations",
+  "alt": "Visitors talking with promoters in a store",
+  "w": 665,
+  "h": 499
+ }
+]
