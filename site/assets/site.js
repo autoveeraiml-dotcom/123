@@ -83,9 +83,6 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {
     c.addEventListener('pointermove', ev => { const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; c.style.cssText = `--rx:${((.5 - y) * 7).toFixed(2)}deg;--ry:${((x - .5) * 9).toFixed(2)}deg;--x:${x * 100}%;--y:${y * 100}%`; });
     c.addEventListener('pointerleave', () => { c.style.cssText = ''; });
   });
-  $$('.btn').forEach(b => {
-    b.addEventListener('pointermove', ev => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', ev.clientX - r.left + 'px'); b.style.setProperty('--y', ev.clientY - r.top + 'px'); });
-  });
 }
 
 /* Hero: full-screen panels. Click one to open it, or they take turns; headlines type out */
@@ -105,7 +102,7 @@ if (hero) {
     let n = 0;
     const step = () => {
       cs[n - 1]?.classList.remove('caret'); cs[n].classList.add('typed', 'caret'); n++;
-      if (n < cs.length) key = setTimeout(step, 62 + Math.random() * 55);
+      key = n < cs.length ? setTimeout(step, 62 + Math.random() * 55) : setTimeout(() => cs[n - 1].classList.remove('caret'), 1800);
     };
     if (cs.length) key = setTimeout(step, 550);
   };
