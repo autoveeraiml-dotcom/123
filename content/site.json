@@ -11,6 +11,7 @@
    "img": "img/hero-stage",
    "title": "Welcome to Eventech",
    "text": "Innovative Concepts, Creative Design, Flawless Execution",
+   "more": "From venue selection to catering, from the initial conceptualizations to inspiring theme parties, we’ll make it happen.",
    "quote": "Your one stop for special events.",
    "amb": "theme-parties"
   },
@@ -18,6 +19,7 @@
    "img": "img/hero-world",
    "title": "Live your dream",
    "text": "Counseling, Preparation for Exams, Assistance in Documents, Admission Process, Education Loan, Travel and Visa Assistance",
+   "more": "We offer complete guidance in the study abroad process, from student profile analysis to post arrival support.",
    "quote": "Your one stop for overseas education needs.",
    "amb": "hero-overseas"
   },
@@ -25,6 +27,7 @@
    "img": "img/hero-gala",
    "title": "Simply awesome",
    "text": "A stylish event begins long before the guests arrive. It begins with masterful planning.",
+   "more": "Every theme party organized by us is an unforgettable event. It brings happiness and smile on everybody’s face.",
    "quote": "Extraordinary Events don’t just happen, they are planned",
    "amb": "hero-gala"
   }

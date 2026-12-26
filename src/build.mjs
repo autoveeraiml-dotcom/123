@@ -81,7 +81,7 @@ page({
  ${S.slides.map((s, i) => `<article class="slide${i ? '' : ' on'}" id="slide-${i}">
   <img src="${up}assets/${s.img}.webp" srcset="${up}assets/${s.img}.webp 1600w, ${up}assets/${s.img}-xl.webp 2880w" sizes="(max-width:820px) 60vh, 90vw" alt=""${i ? '' : ' fetchpriority="high"'}>
   <button class="tag" data-slide="${i}" aria-controls="slide-${i}"${i ? '' : ' aria-current="true"'}><span>${s.title}</span></button>
-  <div class="wrap"><div class="say" tabindex="-1"><${i ? 'h2' : 'h1'} class="type">${s.title}</${i ? 'h2' : 'h1'}><p>${s.text}</p><p class="quote">“${s.quote}”</p>
+  <div class="wrap"><div class="say" tabindex="-1"><${i ? 'h2' : 'h1'} class="type">${s.title}</${i ? 'h2' : 'h1'}><p class="main">${s.text}</p><p class="also">${s.more}</p><p class="quote">“${s.quote}”</p>
   <p class="acts"><a class="btn" href="${up}${i === 1 ? 'what-we-do/#overseas-education' : 'contact/'}">${i === 1 ? 'Overseas Education' : 'Contact us'} ${arrow}</a><a class="btn ghost" href="${up}${i === 1 ? 'contact/' : 'what-we-do/'}">${i === 1 ? 'Contact us' : 'What We Do'}</a></p></div></div><i class="time"></i>
  </article>`).join('')}
 </section>
